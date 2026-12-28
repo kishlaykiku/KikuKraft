@@ -1,0 +1,20 @@
+package com.kikukraft.controlplane.identity.web;
+
+import com.kikukraft.controlplane.identity.domain.EmailAlreadyRegisteredException;
+import com.kikukraft.controlplane.shared.error.Problems;
+import org.springframework.core.Ordered;
+import org.springframework.core.annotation.Order;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ProblemDetail;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+@RestControllerAdvice
+@Order(Ordered.HIGHEST_PRECEDENCE) // must win over the global catch-all
+class IdentityExceptionHandler {
+
+    @ExceptionHandler(EmailAlreadyRegisteredException.class)
+    ProblemDetail emailAlreadyRegistered(EmailAlreadyRegisteredException e) {
+        return Problems.of(HttpStatus.CONFLICT, e.getMessage());
+    }
+}
