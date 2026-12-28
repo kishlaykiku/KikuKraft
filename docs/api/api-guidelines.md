@@ -66,3 +66,9 @@ Both use the `kk_refresh` cookie (HttpOnly, Secure, SameSite=Strict, path `/api/
 - Each refresh token works once. Presenting a spent one revokes the whole session.
 - Clients must run only one refresh at a time.
 - Logout does not revoke an access token already issued; it expires within 15 minutes.
+
+## Workspace (implemented, 1.5)
+`GET /api/v1/workspaces/{workspaceId}` with a bearer token returns `{ "id", "name", "role" }`.
+`400` malformed ID, `401` no valid token, `404` not found **or not a member**.
+
+**Rule for every workspace-scoped use case:** call `WorkspaceAccess.requireMember` first, with the user ID from the token. Queries for tenant data also filter by `workspace_id`, so that a resource ID from another workspace is never returned.
