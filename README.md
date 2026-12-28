@@ -1,7 +1,7 @@
 # KikuKraft
 AI-powered Minecraft server hosting and operations platform.
 
-> **Status:** Phase 1, increment 1.0 (skeleton).
+> **Status:** Phase 1, increment 1.2 (registration).
 
 ## Run it locally
 Needs JDK 25, Node 24 and Docker with Compose.

@@ -6,7 +6,7 @@
 
 ADR-0002, 0005 and 0006 are accepted.
 
-**Status:** 🟢 1.0 done. 🟡 1.1 done once CI is green.
+**Status:** 🟢 1.0 and 1.1 done. 🟡 1.2 done once CI is green.
 
 Paths below use `B/` = `backend/src/main/java/com/kikukraft/controlplane/`.
 
@@ -21,7 +21,7 @@ Paths below use `B/` = `backend/src/main/java/com/kikukraft/controlplane/`.
 | 1.5 🔴 | Workspace authorization | `B/workspace/application/WorkspaceAccess.java` | Non-member gets 404 |
 | 1.6 🔴 | Rate limit + audit | `B/shared/ratelimit/`, `B/audit/`, `V3__audit_events.sql` | 429 after limit; events written, no secrets |
 | 1.7 🔵 | Angular auth | `frontend/src/app/core/auth/` (service, interceptor, guard), `frontend/src/app/features/auth/`, `proxy.conf.json` | Single refresh in flight; guard tests |
-| 1.8 ⚪ | Docs | `docs/api/`, `docs/diagrams/` updated to match code | Review |
+| 1.8 ⚪ | Docs | `docs/api/`, `docs/diagrams/` updated to match code, OpenAPI contract | Review |
 
 ## Definition of done (each increment)
 - Unit tests for rules, integration tests against real PostgreSQL
