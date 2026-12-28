@@ -27,7 +27,7 @@ class ControlPlaneApplicationTest {
     }
 
     @Test
-    void otherActuatorEndpointsAreNotExposed() throws Exception {
-        mockMvc.perform(get("/actuator/env")).andExpect(status().isNotFound());
+    void otherPathsAreDeniedWithoutAToken() throws Exception {
+        mockMvc.perform(get("/actuator/env")).andExpect(status().isUnauthorized());
     }
 }

@@ -6,7 +6,7 @@
 
 ADR-0002, 0005 and 0006 are accepted.
 
-**Status:** 🟢 1.0 and 1.1 done. 🟡 1.2 done once CI is green.
+**Status:** 🟢 1.0 to 1.2 done. 🟡 1.3 done once CI is green.
 
 Paths below use `B/` = `backend/src/main/java/com/kikukraft/controlplane/`.
 

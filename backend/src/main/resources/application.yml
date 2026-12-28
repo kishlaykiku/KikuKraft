@@ -10,6 +10,10 @@ spring:
     url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:kikukraft}
     username: ${POSTGRES_USER:kikukraft}
     password: ${POSTGRES_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate # Flyway owns the schema
 
 server:
   address: ${SERVER_ADDRESS:127.0.0.1}
@@ -23,3 +27,16 @@ management:
   endpoint:
     health:
       show-details: never
+
+kikukraft:
+  security:
+    jwt:
+      issuer: kikukraft
+      access-token-ttl: 15m
+      # Generate local keys with: java scripts/GenerateDevKeys.java
+      private-key-location: ${JWT_PRIVATE_KEY_LOCATION:file:../infra/keys/jwt-private.pem}
+      public-key-location: ${JWT_PUBLIC_KEY_LOCATION:file:../infra/keys/jwt-public.pem}
+
+logging:
+  pattern:
+    level: "%5p [%X{correlationId:-}]"

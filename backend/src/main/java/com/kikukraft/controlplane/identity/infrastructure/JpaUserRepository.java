@@ -5,6 +5,8 @@ import com.kikukraft.controlplane.identity.domain.User;
 import com.kikukraft.controlplane.identity.domain.UserRepository;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import java.util.Optional;
+import java.util.UUID;
 import org.hibernate.exception.ConstraintViolationException;
 import org.springframework.stereotype.Repository;
 
@@ -22,6 +24,21 @@ class JpaUserRepository implements UserRepository {
                 .createQuery("select count(u) from User u where u.email = :email", Long.class)
                 .setParameter("email", normalizedEmail)
                 .getSingleResult() > 0;
+    }
+
+    @Override
+    public Optional<User> findByEmail(String normalizedEmail) {
+        return entityManager
+                .createQuery("select u from User u where u.email = :email", User.class)
+                .setParameter("email", normalizedEmail)
+                .getResultList() // not getResultStream(): it outlives the session outside a transaction
+                .stream()
+                .findFirst();
+    }
+
+    @Override
+    public Optional<User> findById(UUID id) {
+        return Optional.ofNullable(entityManager.find(User.class, id));
     }
 
     @Override

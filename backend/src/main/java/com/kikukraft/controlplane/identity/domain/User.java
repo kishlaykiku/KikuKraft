@@ -53,6 +53,10 @@ public class User {
         return email.strip().toLowerCase(Locale.ROOT);
     }
 
+    public boolean isActive() {
+        return status == UserStatus.ACTIVE;
+    }
+
     public UUID getId() {
         return id;
     }

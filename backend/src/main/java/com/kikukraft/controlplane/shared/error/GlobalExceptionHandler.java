@@ -10,6 +10,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -45,6 +47,17 @@ class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
             Problems.withCorrelationId(problem);
         }
         return super.createResponseEntity(body, headers, status, request);
+    }
+
+    @ExceptionHandler(AuthenticationException.class)
+    ProblemDetail unauthenticated(AuthenticationException exception) {
+        // The reason (expired, bad signature, ...) is deliberately not returned.
+        return Problems.of(HttpStatus.UNAUTHORIZED, "Authentication is required");
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+    ProblemDetail forbidden(AccessDeniedException exception) {
+        return Problems.of(HttpStatus.FORBIDDEN, "You are not allowed to do this");
     }
 
     @ExceptionHandler(Exception.class)
