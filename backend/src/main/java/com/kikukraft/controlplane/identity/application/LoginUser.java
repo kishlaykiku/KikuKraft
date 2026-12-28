@@ -1,7 +1,5 @@
 package com.kikukraft.controlplane.identity.application;
 
-import com.kikukraft.controlplane.identity.domain.AccessToken;
-import com.kikukraft.controlplane.identity.domain.AccessTokenIssuer;
 import com.kikukraft.controlplane.identity.domain.InvalidCredentialsException;
 import com.kikukraft.controlplane.identity.domain.User;
 import com.kikukraft.controlplane.identity.domain.UserRepository;
@@ -19,17 +17,17 @@ public class LoginUser {
 
     private final UserRepository users;
     private final PasswordEncoder passwordEncoder;
-    private final AccessTokenIssuer tokens;
+    private final StartSession startSession;
     private final String dummyHash;
 
-    public LoginUser(UserRepository users, PasswordEncoder passwordEncoder, AccessTokenIssuer tokens) {
+    public LoginUser(UserRepository users, PasswordEncoder passwordEncoder, StartSession startSession) {
         this.users = users;
         this.passwordEncoder = passwordEncoder;
-        this.tokens = tokens;
+        this.startSession = startSession;
         this.dummyHash = passwordEncoder.encode(UUID.randomUUID().toString());
     }
 
-    public AccessToken login(LoginCommand command) {
+    public Session login(LoginCommand command) {
         Optional<User> user = users.findByEmail(User.normalizeEmail(command.email()));
 
         // Verify against a dummy hash for unknown emails, so both cases take similar time.
@@ -42,6 +40,6 @@ public class LoginUser {
         }
 
         log.info("Login succeeded userId={}", user.get().getId());
-        return tokens.issueFor(user.get());
+        return startSession.startFor(user.get());
     }
 }
