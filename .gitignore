@@ -1,0 +1,24 @@
+# Java
+target/
+*.class
+*.log
+# Angular / Node
+node_modules/
+dist/
+.angular/
+coverage/
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+# Minecraft runtime data
+/data/
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
