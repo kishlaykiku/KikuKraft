@@ -7,7 +7,7 @@
 - Resources outside your workspace return 404.
 - Lists: `?page=0&size=20&sort=createdAt,desc`, maximum size 100.
 - Operations that create or trigger work accept `Idempotency-Key` (Phase 2).
-- Contract published with OpenAPI from Phase 1.
+- Contract published with OpenAPI by the end of Phase 1 (increment 1.8).
 
 ## Phase 1 endpoints (planned)
 | Method | Path | Auth | Success | Errors |
@@ -20,3 +20,19 @@
 
 ## Phase 2 sketch
 `/workspaces/{workspaceId}/servers` (GET, POST), `.../{serverId}` (GET, DELETE), `.../{serverId}/actions/{start|stop|restart}` (POST, 202).
+
+## Register (implemented, 1.2)
+`POST /api/v1/auth/register`
+
+| Field | Rules |
+|---|---|
+| `email` | Required, valid, at most 254 characters; stored lowercase |
+| `password` | 12 to 128 characters, not trimmed |
+| `displayName` | Required, at most 50 characters |
+
+`201` response:
+```json
+{ "id": "uuid", "email": "steve@example.com", "displayName": "Steve",
+  "workspace": { "id": "uuid", "name": "Steve's workspace" } }
+```
+Errors: `400` invalid input, `409` email already registered. Rate limiting (`429`) arrives in 1.6.
