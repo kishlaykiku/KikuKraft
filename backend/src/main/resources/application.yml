@@ -30,6 +30,13 @@ management:
 
 kikukraft:
   security:
+    # Browser origins that may call the auth endpoints
+    allowed-origins:
+      - http://localhost:4200
+      - http://localhost:8080
+    session:
+      idle-lifetime: 7d
+      absolute-lifetime: 30d
     jwt:
       issuer: kikukraft
       access-token-ttl: 15m

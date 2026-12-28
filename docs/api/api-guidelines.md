@@ -43,7 +43,7 @@ Errors: `400` invalid input, `409` email already registered. Rate limiting (`429
 ```json
 { "accessToken": "eyJ...", "tokenType": "Bearer", "expiresIn": 900 }
 ```
-`401` for a wrong password, unknown email or disabled account, with the same message. The refresh cookie arrives in 1.4 and rate limiting in 1.6.
+`401` for a wrong password, unknown email or disabled account, with the same message. Sets the refresh cookie. Rate limiting arrives in 1.6.
 
 ## Current user (implemented, 1.3)
 `GET /api/v1/me` with `Authorization: Bearer <accessToken>`.
@@ -53,3 +53,16 @@ Errors: `400` invalid input, `409` email already registered. Rate limiting (`429
   "workspaces": [ { "id": "uuid", "name": "Steve's workspace", "role": "OWNER" } ] }
 ```
 `401` if the token is missing, invalid or expired.
+
+## Refresh and logout (implemented, 1.4)
+Both use the `kk_refresh` cookie (HttpOnly, Secure, SameSite=Strict, path `/api/v1/auth`) and no body.
+
+| Endpoint | Success | Errors |
+|---|---|---|
+| `POST /api/v1/auth/refresh` | `200` new access token and a new cookie | `401` session ended, `403` origin not allowed |
+| `POST /api/v1/auth/logout` | `204`, cookie cleared; safe to repeat | `403` origin not allowed |
+
+- A session lasts 7 days without a refresh and at most 30 days in total.
+- Each refresh token works once. Presenting a spent one revokes the whole session.
+- Clients must run only one refresh at a time.
+- Logout does not revoke an access token already issued; it expires within 15 minutes.
