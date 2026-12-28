@@ -6,7 +6,7 @@
 
 ADR-0002, 0005 and 0006 are accepted.
 
-**Status:** 🟡 1.0 written; done once CI is green.
+**Status:** 🟢 1.0 done. 🟡 1.1 done once CI is green.
 
 Paths below use `B/` = `backend/src/main/java/com/kikukraft/controlplane/`.
 
@@ -14,7 +14,7 @@ Paths below use `B/` = `backend/src/main/java/com/kikukraft/controlplane/`.
 | # | Delivers | Main files | Proven by |
 |---|---|---|---|
 | 1.0 🟠 | Skeleton | `infra/compose/compose.yaml`, `infra/compose/.env.example`, `backend/pom.xml`, `B/ControlPlaneApplication.java`, `frontend/`, `.github/workflows/ci.yml` | App starts, health is UP, CI green |
-| 1.1 🟠 | Schema | `backend/src/main/resources/db/migration/V1__identity_and_workspace.sql`, `application.yml` | Testcontainers migration test |
+| 1.1 🟠 | Schema | `backend/src/main/resources/db/migration/V1__identity_and_workspace.sql`, `backend/pom.xml` | Testcontainers migration test |
 | 1.2 🟢 | Register + personal workspace | `B/identity/{web,application,domain,infrastructure}/`, `B/workspace/...`, `B/shared/error/`, `B/shared/logging/` (correlation ID), ArchUnit test | Success, duplicate email, weak password |
 | 1.3 🔴 | Login + access token | `B/identity/infrastructure/security/`, `B/shared/security/SecurityConfig.java` | Wrong password and unknown user look identical |
 | 1.4 🔴 | Refresh rotation + logout | `V2__refresh_tokens.sql`, refresh use cases | Reuse revokes the token family; expiry |

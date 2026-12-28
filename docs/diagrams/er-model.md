@@ -29,6 +29,7 @@ erDiagram
         uuid workspace_id PK, FK
         uuid user_id PK, FK
         text role "OWNER in MVP"
+        timestamptz created_at
     }
     REFRESH_TOKENS {
         uuid id PK
