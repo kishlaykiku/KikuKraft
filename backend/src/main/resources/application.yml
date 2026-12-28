@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: kikukraft-control-plane
+  config:
+    # Local convenience: reuse the Compose .env file when it exists.
+    import:
+      - optional:file:../infra/compose/.env[.properties]
+      - optional:file:./infra/compose/.env[.properties]
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:kikukraft}
+    username: ${POSTGRES_USER:kikukraft}
+    password: ${POSTGRES_PASSWORD}
+
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
