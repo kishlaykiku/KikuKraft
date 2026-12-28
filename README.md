@@ -1,7 +1,7 @@
 # KikuKraft
 AI-powered Minecraft server hosting and operations platform.
 
-> **Status:** Phase 1, increment 1.2 (registration).
+> **Status:** Phase 1, increment 1.3 (login and access tokens).
 
 ## Run it locally
 Needs JDK 25, Node 24 and Docker with Compose.
@@ -10,6 +10,9 @@ Needs JDK 25, Node 24 and Docker with Compose.
 # 🟠 1. Database
 cp infra/compose/.env.example infra/compose/.env   # then set POSTGRES_PASSWORD
 docker compose -f infra/compose/compose.yaml up -d --wait
+
+# 🔴 Once: create local signing keys (never commit them)
+java scripts/GenerateDevKeys.java
 
 # 🟢 2. Backend (terminal 2) -> http://localhost:8080/actuator/health
 cd backend && ./mvnw spring-boot:run

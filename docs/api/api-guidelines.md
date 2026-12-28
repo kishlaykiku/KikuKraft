@@ -36,3 +36,20 @@
   "workspace": { "id": "uuid", "name": "Steve's workspace" } }
 ```
 Errors: `400` invalid input, `409` email already registered. Rate limiting (`429`) arrives in 1.6.
+
+## Login (implemented, 1.3)
+`POST /api/v1/auth/login` with `email` and `password`.
+
+```json
+{ "accessToken": "eyJ...", "tokenType": "Bearer", "expiresIn": 900 }
+```
+`401` for a wrong password, unknown email or disabled account, with the same message. The refresh cookie arrives in 1.4 and rate limiting in 1.6.
+
+## Current user (implemented, 1.3)
+`GET /api/v1/me` with `Authorization: Bearer <accessToken>`.
+
+```json
+{ "id": "uuid", "email": "steve@example.com", "displayName": "Steve",
+  "workspaces": [ { "id": "uuid", "name": "Steve's workspace", "role": "OWNER" } ] }
+```
+`401` if the token is missing, invalid or expired.

@@ -1,5 +1,7 @@
 package com.kikukraft.controlplane.identity.web;
 
+import com.kikukraft.controlplane.identity.application.LoginCommand;
+import com.kikukraft.controlplane.identity.application.LoginUser;
 import com.kikukraft.controlplane.identity.application.RegisterUser;
 import com.kikukraft.controlplane.identity.application.RegisterUserCommand;
 import com.kikukraft.controlplane.identity.application.RegisteredUser;
@@ -17,8 +19,16 @@ class AuthController {
 
     private final RegisterUser registerUser;
 
-    AuthController(RegisterUser registerUser) {
+    private final LoginUser loginUser;
+
+    AuthController(RegisterUser registerUser, LoginUser loginUser) {
         this.registerUser = registerUser;
+        this.loginUser = loginUser;
+    }
+
+    @PostMapping("/login")
+    TokenResponse login(@Valid @RequestBody LoginRequest request) {
+        return TokenResponse.bearer(loginUser.login(new LoginCommand(request.email(), request.password())));
     }
 
     @PostMapping("/register")

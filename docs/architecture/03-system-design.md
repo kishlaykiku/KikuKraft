@@ -35,7 +35,7 @@ stateDiagram-v2
 ## Security design
 | Threat | Control | Phase |
 |---|---|---|
-| Password theft | Argon2id hashes, never logged | 1 |
+| Password theft | Argon2id hashes (19 MiB, 2 iterations, 1 thread), never logged | 1 |
 | Token theft | 15 min access token, rotating refresh token, reuse detection | 1 |
 | Brute force | Rate limit by IP and by account | 1 |
 | Cross-tenant access | Workspace check in the application layer and in queries | 1 |

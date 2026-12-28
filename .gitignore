@@ -12,6 +12,7 @@ coverage/
 .env.*
 !.env.example
 *.pem
+/infra/keys/
 *.key
 *.p12
 # Minecraft runtime data
